@@ -36,6 +36,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--json", default=None, help="exporta o resumo em JSON")
     parser.add_argument("--html", default=None, help="gera relatório HTML com gráfico")
     args = parser.parse_args(argv)
+    if args.extra is not None and args.mes_extra is None:
+        parser.error("--extra exige --mes-extra")
 
     resultado = comparar(args.valor, args.taxa_mensal, args.parcelas)
     print(
@@ -59,8 +61,6 @@ def main(argv: list[str] | None = None) -> int:
         )
 
     if args.extra is not None:
-        if args.mes_extra is None:
-            parser.error("--extra exige --mes-extra")
         sim = simular_antecipacao(args.valor, args.taxa_mensal, args.parcelas,
                                   args.extra, args.mes_extra, args.sistema)
         print(
