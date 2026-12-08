@@ -5,9 +5,22 @@ import json
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from decimal import Decimal
 from pathlib import Path
 
 from simulador.__main__ import main
+from simulador.relatorio import formatar_brl, formatar_numero
+
+
+class TestFormatacao(unittest.TestCase):
+    def test_brl(self):
+        self.assertEqual(formatar_brl(Decimal(10000)), "R$ 10.000,00")
+        self.assertEqual(formatar_brl(Decimal("888.49")), "R$ 888,49")
+        self.assertEqual(formatar_brl(Decimal("0.5")), "R$ 0,50")
+
+    def test_numero(self):
+        self.assertEqual(formatar_numero(Decimal("12.68")), "12,68")
+        self.assertEqual(formatar_numero(Decimal(1)), "1,00")
 
 
 def rodar(argv: list[str]) -> str:
@@ -21,23 +34,24 @@ def rodar(argv: list[str]) -> str:
 class TestCli(unittest.TestCase):
     def test_basico(self):
         texto = rodar(["10000", "0.01", "12"])
-        self.assertIn("PRICE: 1ª parcela R$ 888.49", texto)
-        self.assertIn("SAC: 1ª parcela R$ 933.33", texto)
-        self.assertIn("efetiva anual: 12.68%", texto)
+        self.assertIn("Valor: R$ 10.000,00", texto)
+        self.assertIn("PRICE: 1ª parcela R$ 888,49", texto)
+        self.assertIn("SAC: 1ª parcela R$ 933,33", texto)
+        self.assertIn("efetiva anual: 12,68%", texto)
 
     def test_cet(self):
         texto = rodar(["10000", "0.01", "12", "--cet"])
-        self.assertIn("CET: IOF R$ 200.82", texto)
-        self.assertIn("1.32% a.m. / 17.08% a.a.", texto)
+        self.assertIn("CET: IOF R$ 200,82", texto)
+        self.assertIn("1,32% a.m. / 17,08% a.a.", texto)
 
     def test_cet_com_tarifa(self):
         texto = rodar(["10000", "0.01", "12", "--cet", "--tarifa", "50"])
-        self.assertIn("líquido R$ 9749.18", texto)
+        self.assertIn("líquido R$ 9.749,18", texto)
 
     def test_antecipacao(self):
         texto = rodar(["10000", "0.01", "12", "--extra", "2000", "--mes-extra", "6"])
         self.assertIn("10x em vez de 12x", texto)
-        self.assertIn("juros economizados R$ 107.52", texto)
+        self.assertIn("juros economizados R$ 107,52", texto)
 
     def test_extra_sem_mes_erro(self):
         with self.assertRaises(SystemExit):
