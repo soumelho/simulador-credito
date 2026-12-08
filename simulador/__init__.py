@@ -14,17 +14,17 @@ from .credito import (
 from .relatorio import exportar_csv, exportar_json, gerar_html
 
 __all__ = [
+    "cet",
     "comparar",
+    "exportar_csv",
+    "exportar_json",
+    "gerar_html",
+    "iof",
     "parcela_price",
+    "simular_antecipacao",
     "tabela_price",
     "tabela_sac",
     "taxa_efetiva_anual",
     "total_juros",
     "total_pago",
-    "cet",
-    "iof",
-    "simular_antecipacao",
-    "exportar_csv",
-    "exportar_json",
-    "gerar_html",
 ]
