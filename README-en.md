@@ -28,15 +28,19 @@ Beyond the basic comparison:
 ```bash
 pip install .
 simulador 10000 0.01 12
-# PRICE: 1st installment R$ 888.49 | interest R$ 661.86 | total R$ 10661.86
-# SAC: 1st installment R$ 933.33 | interest R$ 650.00 | total R$ 10650.00
+# PRICE: 1st installment R$ 888,49 | interest R$ 661,86 | total R$ 10.661,86
+# SAC: 1st installment R$ 933,33 | interest R$ 650,00 | total R$ 10.650,00
+
+simulador 10000 0.01 12 --cet
+# CET: IOF R$ 200,82 | net R$ 9.799,18 | CET 1,32% p.m. / 17,08% p.a.
 
 simulador 10000 0.01 12 --cet --tarifa 50
-# CET: IOF R$ 200.82 | net R$ 9749.18 | CET 1.40% p.m. / 18.22% p.a.
+# CET: IOF R$ 200,82 | net R$ 9.749,18 | CET 1,40% p.m. / 18,22% p.a.
+# (with a R$ 50,00 registration fee)
 
 simulador 10000 0.01 12 --extra 2000 --mes-extra 6
-# Early payoff (PRICE): R$ 2000 on the 6th installment | 10x instead of 12x |
-# interest saved R$ 107.52
+# Early payoff (PRICE): R$ 2.000,00 on the 6th installment | 10x instead of 12x |
+# interest saved R$ 107,52
 ```
 
 No external dependencies — Python 3.10+ stdlib only.
@@ -49,7 +53,10 @@ ruff check .
 coverage run -m unittest discover -s tests && coverage report -m
 ```
 
-35 tests, 96% coverage. CI runs tests, `ruff` and coverage on Python 3.10, 3.11 and 3.12.
+Tests cover known values, zeroed final balance, IOF rules, CET cross-checked
+against an independent float implementation, early payoff, CLI output and
+invalid inputs. CI runs tests, `ruff` and coverage on Python 3.10, 3.11 and
+3.12, requiring at least 90% coverage.
 
 ## License
 
