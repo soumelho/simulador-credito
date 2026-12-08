@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Simulação de crédito — R$ 10000</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;
+padding:0 1rem;color:#1e293b}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
+th,td{border:1px solid #cbd5e1;padding:.35rem .5rem;text-align:right}
+th:first-child,td:first-child{text-align:center}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:2rem}
+</style></head><body>
+<h1>Simulação de crédito</h1>
+<p>Valor: <strong>R$ 10000</strong> · taxa nominal 1.00% a.m. ·
+12 parcelas · taxa efetiva anual
+12.68% a.a.</p>
+<h2>Resumo</h2>
+<ul>
+<li>Price — 1ª parcela R$ 888.49 ·
+juros R$ 661.86 ·
+total R$ 10661.86</li>
+<li>SAC — 1ª parcela R$ 933.33 ·
+última R$ 841.70 ·
+juros R$ 650.00 ·
+total R$ 10650.00</li>
+</ul>
+<h2>CET</h2><ul><li>IOF: R$ 200.82</li><li>Valor líquido recebido: R$ 9799.18</li><li>CET mensal: 1.32% a.m.</li><li>CET anual: 17.08% a.a.</li></ul>
+<h2>Evolução do saldo devedor</h2>
+<svg viewBox="0 0 560 220" width="100%" role="img"
+      aria-label="Evolução do saldo devedor">
+      <rect x="0" y="0" width="560" height="220" fill="#f8fafc"/>
+      <line x1="30" y1="190" x2="530" y2="190" stroke="#94a3b8"/>
+      <line x1="30" y1="30" x2="30" y2="190" stroke="#94a3b8"/>
+      <polyline points="30.0,30.0 75.5,43.8 120.9,57.8 166.4,71.9 211.8,86.2 257.3,100.6 302.7,115.1 348.2,129.8 393.6,144.6 439.1,159.6 484.5,174.7 530.0,190.0" fill="none" stroke="#2563eb" stroke-width="2"/>
+      <polyline points="30.0,30.8 75.5,45.3 120.9,59.7 166.4,74.2 211.8,88.7 257.3,103.2 302.7,117.6 348.2,132.1 393.6,146.6 439.1,161.1 484.5,175.5 530.0,190.0" fill="none" stroke="#dc2626" stroke-width="2"/>
+      <text x="30" y="18" font-size="12" fill="#334155">Saldo devedor — Price (azul) x SAC (vermelho)</text>
+    </svg>
+<h2>Price</h2>
+<table><tr><th>#</th><th>Parcela</th><th>Juros</th><th>Amortização</th>
+<th>Saldo</th></tr><tr><td>1</td><td>R$ 888.49</td><td>R$ 100.00</td><td>R$ 788.49</td><td>R$ 9211.51</td></tr>
+<tr><td>2</td><td>R$ 888.49</td><td>R$ 92.12</td><td>R$ 796.37</td><td>R$ 8415.14</td></tr>
+<tr><td>3</td><td>R$ 888.49</td><td>R$ 84.15</td><td>R$ 804.34</td><td>R$ 7610.80</td></tr>
+<tr><td>4</td><td>R$ 888.49</td><td>R$ 76.11</td><td>R$ 812.38</td><td>R$ 6798.42</td></tr>
+<tr><td>5</td><td>R$ 888.49</td><td>R$ 67.98</td><td>R$ 820.51</td><td>R$ 5977.91</td></tr>
+<tr><td>6</td><td>R$ 888.49</td><td>R$ 59.78</td><td>R$ 828.71</td><td>R$ 5149.20</td></tr>
+<tr><td>7</td><td>R$ 888.49</td><td>R$ 51.49</td><td>R$ 837.00</td><td>R$ 4312.20</td></tr>
+<tr><td>8</td><td>R$ 888.49</td><td>R$ 43.12</td><td>R$ 845.37</td><td>R$ 3466.83</td></tr>
+<tr><td>9</td><td>R$ 888.49</td><td>R$ 34.67</td><td>R$ 853.82</td><td>R$ 2613.01</td></tr>
+<tr><td>10</td><td>R$ 888.49</td><td>R$ 26.13</td><td>R$ 862.36</td><td>R$ 1750.65</td></tr>
+<tr><td>11</td><td>R$ 888.49</td><td>R$ 17.51</td><td>R$ 870.98</td><td>R$ 879.67</td></tr>
+<tr><td>12</td><td>R$ 888.47</td><td>R$ 8.80</td><td>R$ 879.67</td><td>R$ 0.00</td></tr></table>
+<h2>SAC</h2>
+<table><tr><th>#</th><th>Parcela</th><th>Juros</th><th>Amortização</th>
+<th>Saldo</th></tr><tr><td>1</td><td>R$ 933.33</td><td>R$ 100.00</td><td>R$ 833.33</td><td>R$ 9166.67</td></tr>
+<tr><td>2</td><td>R$ 925.00</td><td>R$ 91.67</td><td>R$ 833.33</td><td>R$ 8333.34</td></tr>
+<tr><td>3</td><td>R$ 916.66</td><td>R$ 83.33</td><td>R$ 833.33</td><td>R$ 7500.01</td></tr>
+<tr><td>4</td><td>R$ 908.33</td><td>R$ 75.00</td><td>R$ 833.33</td><td>R$ 6666.68</td></tr>
+<tr><td>5</td><td>R$ 900.00</td><td>R$ 66.67</td><td>R$ 833.33</td><td>R$ 5833.35</td></tr>
+<tr><td>6</td><td>R$ 891.66</td><td>R$ 58.33</td><td>R$ 833.33</td><td>R$ 5000.02</td></tr>
+<tr><td>7</td><td>R$ 883.33</td><td>R$ 50.00</td><td>R$ 833.33</td><td>R$ 4166.69</td></tr>
+<tr><td>8</td><td>R$ 875.00</td><td>R$ 41.67</td><td>R$ 833.33</td><td>R$ 3333.36</td></tr>
+<tr><td>9</td><td>R$ 866.66</td><td>R$ 33.33</td><td>R$ 833.33</td><td>R$ 2500.03</td></tr>
+<tr><td>10</td><td>R$ 858.33</td><td>R$ 25.00</td><td>R$ 833.33</td><td>R$ 1666.70</td></tr>
+<tr><td>11</td><td>R$ 850.00</td><td>R$ 16.67</td><td>R$ 833.33</td><td>R$ 833.37</td></tr>
+<tr><td>12</td><td>R$ 841.70</td><td>R$ 8.33</td><td>R$ 833.37</td><td>R$ 0.00</td></tr></table>
+<p><small>Gerado pelo simulador de crédito — valores em Decimal,
+arredondados para centavos por parcela. O CET usa IOF de 0,38% +
+0,0082% ao dia sobre o principal de cada parcela, pelos dias até o
+vencimento (teto de 365 dias). Alíquotas conferidas em 2026-12-07
+(Decreto 6.306/2007).</small></p>
+</body></html>
