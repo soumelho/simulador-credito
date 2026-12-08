@@ -23,7 +23,8 @@ from .credito import (
 )
 
 
-def simular_antecipacao(valor, taxa_mensal, parcelas: int, extra,
+def simular_antecipacao(valor: Decimal | str | int, taxa_mensal: Decimal | str,
+                        parcelas: int, extra: Decimal | str | int,
                         mes_extra: int, sistema: str = "price") -> dict:
     """Simula um pagamento extra no mês `mes_extra` (1 = primeira parcela)."""
     valor, taxa, n = _validar(valor, taxa_mensal, parcelas)
@@ -60,7 +61,7 @@ def simular_antecipacao(valor, taxa_mensal, parcelas: int, extra,
             amortizacao = saldo
             parcela = _dinheiro(juros + amortizacao)
         saldo = _dinheiro(saldo - amortizacao)
-        extra_aplicado = Decimal("0")
+        extra_aplicado = Decimal(0)
         if numero == mes_extra and saldo > 0:
             extra_aplicado = min(extra, saldo)
             saldo = _dinheiro(saldo - extra_aplicado)
@@ -78,7 +79,7 @@ def simular_antecipacao(valor, taxa_mensal, parcelas: int, extra,
             raise RuntimeError("simulação não convergiu")
 
     juros_novo = total_juros(tabela)
-    extra_total = sum((linha["extra"] for linha in tabela), Decimal("0"))
+    extra_total = sum((linha["extra"] for linha in tabela), Decimal(0))
     return {
         "sistema": sistema,
         "tabela": tabela,
