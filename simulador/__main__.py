@@ -13,7 +13,13 @@ import sys
 from .antecipacao import simular_antecipacao
 from .cet import cet
 from .credito import comparar, tabela_price, tabela_sac, taxa_efetiva_anual
-from .relatorio import exportar_csv, exportar_json, gerar_html
+from .relatorio import (
+    exportar_csv,
+    exportar_json,
+    formatar_brl,
+    formatar_numero,
+    gerar_html,
+)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -41,14 +47,17 @@ def main(argv: list[str] | None = None) -> int:
 
     resultado = comparar(args.valor, args.taxa_mensal, args.parcelas)
     print(
-        f"Valor: R$ {resultado['valor']} | taxa {resultado['taxa_mensal'] * 100}% a.m. "
-        f"| {resultado['parcelas']}x | efetiva anual: {taxa_efetiva_anual(args.taxa_mensal)}%"
+        f"Valor: {formatar_brl(resultado['valor'])} | "
+        f"taxa {formatar_numero(resultado['taxa_mensal'] * 100)}% a.m. "
+        f"| {resultado['parcelas']}x | efetiva anual: "
+        f"{formatar_numero(taxa_efetiva_anual(args.taxa_mensal))}%"
     )
     for sistema in ("price", "sac"):
         dados = resultado[sistema]
         print(
-            f"{sistema.upper()}: 1ª parcela R$ {dados['primeira_parcela']} | "
-            f"juros R$ {dados['total_juros']} | total R$ {dados['total_pago']}"
+            f"{sistema.upper()}: 1ª parcela {formatar_brl(dados['primeira_parcela'])} | "
+            f"juros {formatar_brl(dados['total_juros'])} | "
+            f"total {formatar_brl(dados['total_pago'])}"
         )
 
     cet_info = None
@@ -56,17 +65,20 @@ def main(argv: list[str] | None = None) -> int:
         cet_info = cet(args.valor, args.taxa_mensal, args.parcelas,
                        tarifa=args.tarifa, seguro=args.seguro)
         print(
-            f"CET: IOF R$ {cet_info['iof']} | líquido R$ {cet_info['valor_liquido']} | "
-            f"CET {cet_info['cet_mensal']}% a.m. / {cet_info['cet_anual']}% a.a."
+            f"CET: IOF {formatar_brl(cet_info['iof'])} | "
+            f"líquido {formatar_brl(cet_info['valor_liquido'])} | "
+            f"CET {formatar_numero(cet_info['cet_mensal'])}% a.m. / "
+            f"{formatar_numero(cet_info['cet_anual'])}% a.a."
         )
 
     if args.extra is not None:
         sim = simular_antecipacao(args.valor, args.taxa_mensal, args.parcelas,
                                   args.extra, args.mes_extra, args.sistema)
         print(
-            f"Antecipação ({args.sistema.upper()}): R$ {args.extra} na {args.mes_extra}ª parcela | "
+            f"Antecipação ({args.sistema.upper()}): "
+            f"{formatar_brl(args.extra)} na {args.mes_extra}ª parcela | "
             f"{sim['parcelas_novo']}x em vez de {sim['parcelas_original']}x | "
-            f"juros economizados R$ {sim['juros_economizados']}"
+            f"juros economizados {formatar_brl(sim['juros_economizados'])}"
         )
 
     if args.csv:
