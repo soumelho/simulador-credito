@@ -9,7 +9,6 @@ anexar ou abrir no navegador para comparar Price e SAC de um golpe.
 from __future__ import annotations
 
 import csv
-import html as html_mod
 import json
 from decimal import Decimal
 from pathlib import Path
@@ -39,10 +38,10 @@ def _svg_saldo(price: list[dict], sac: list[dict]) -> str:
     """Gráfico de linhas: saldo devedor ao longo das parcelas."""
     largura, altura, margem = 560, 220, 30
     maximo = max(
-        (linha["saldo"] for linha in price + sac), default=Decimal("0")
+        (linha["saldo"] for linha in price + sac), default=Decimal(0)
     )
     if maximo == 0:
-        maximo = Decimal("1")
+        maximo = Decimal(1)
     n = max(len(price), len(sac), 1)
 
     def pontos(tabela: list[dict]) -> str:
@@ -125,12 +124,9 @@ total R$ {resultado['sac']['total_pago']}</li>
 <th>Saldo</th></tr>{linhas(sac)}</table>
 <p><small>Gerado pelo simulador de crédito — valores em Decimal,
 arredondados para centavos por parcela. O CET usa IOF de 0,38% +
-0,0082% ao dia sobre o saldo devedor (teto de 365 dias), com meses
-de 30 dias.</small></p>
+0,0082% ao dia sobre o principal de cada parcela, pelos dias até o
+vencimento (teto de 365 dias). Alíquotas conferidas em 2026-12-07
+(Decreto 6.306/2007).</small></p>
 </body></html>"""
     caminho.write_text(pagina, encoding="utf-8")
     return caminho
-
-
-def esc(valor: object) -> str:
-    return html_mod.escape(str(valor))
