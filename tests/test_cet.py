@@ -40,6 +40,16 @@ class TestIof(unittest.TestCase):
         self.assertGreater(curto, D("38.00"))  # acima do fixo de 0,38%
         self.assertGreater(longo, curto)
 
+    def test_iof_parametrizavel(self):
+        # Sem alíquota, sem IOF; com outra alíquota fixa, o valor muda.
+        tabela = tabela_price(10000, "0", 1)
+        self.assertEqual(
+            iof(tabela, 10000, aliquota_fixa="0", aliquota_diaria="0"),
+            D("0.00"),
+        )
+        # Fixo 1% (R$ 100,00) + diário 0,0082% x 30 dias (R$ 24,60).
+        self.assertEqual(iof(tabela, 10000, aliquota_fixa="0.01"), D("124.60"))
+
     def test_iof_teto_365_dias(self):
         # 24 meses: o diário para de acumular aos 365 dias.
         tabela = tabela_price(10000, "0.01", 24)
