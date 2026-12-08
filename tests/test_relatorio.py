@@ -48,7 +48,7 @@ class TestRelatorio(unittest.TestCase):
         self.assertIn("Price", texto)
         self.assertIn("SAC", texto)
         self.assertIn("CET mensal", texto)
-        self.assertIn("888.49", texto)
+        self.assertIn("888,49", texto)
 
 
 if __name__ == "__main__":
