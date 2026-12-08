@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simulador-credito"
+version = "0.2.0"
+description = "Simulador de crédito: Price x SAC, CET com IOF e amortização antecipada"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Marcos Fabiano Ferraz dos Santos" }]
+
+[project.scripts]
+simulador = "simulador.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["simulador*"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.coverage.run]
+source = ["simulador"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
