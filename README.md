@@ -30,7 +30,7 @@ R$ 10.000 a 1% a.m. em 12x:
 
 | Sistema | 1ª parcela | Última parcela | Juros | Total pago |
 | ------- | ---------- | -------------- | ----- | ---------- |
-| Price | R$ 888,49 | R$ 888,49 | R$ 661,86 | R$ 10.661,86 |
+| Price | R$ 888,49 | R$ 888,47 | R$ 661,86 | R$ 10.661,86 |
 | SAC | R$ 933,33 | R$ 841,70 | R$ 650,00 | R$ 10.650,00 |
 
 CET (Price): IOF R$ 200,82 · valor líquido R$ 9.799,18 ·
@@ -38,23 +38,26 @@ CET (Price): IOF R$ 200,82 · valor líquido R$ 9.799,18 ·
 
 Relatório completo, sem precisar rodar nada:
 [relatorio-exemplo.html](https://soumelho.github.io/simulador-credito/relatorio-exemplo.html)
-(também em [`docs/relatorio-exemplo.html`](docs/relatorio-exemplo.html))
 
 ## Como rodar
 
 ```bash
 pip install .
 simulador 10000 0.01 12
-# Valor: R$ 10000 | taxa 1.00% a.m. | 12x | efetiva anual: 12.68%
-# PRICE: 1ª parcela R$ 888.49 | juros R$ 661.86 | total R$ 10661.86
-# SAC: 1ª parcela R$ 933.33 | juros R$ 650.00 | total R$ 10650.00
+# Valor: R$ 10.000,00 | taxa 1,00% a.m. | 12x | efetiva anual: 12,68%
+# PRICE: 1ª parcela R$ 888,49 | juros R$ 661,86 | total R$ 10.661,86
+# SAC: 1ª parcela R$ 933,33 | juros R$ 650,00 | total R$ 10.650,00
+
+simulador 10000 0.01 12 --cet
+# CET: IOF R$ 200,82 | líquido R$ 9.799,18 | CET 1,32% a.m. / 17,08% a.a.
 
 simulador 10000 0.01 12 --cet --tarifa 50
-# CET: IOF R$ 200.82 | líquido R$ 9749.18 | CET 1.40% a.m. / 18.22% a.a.
+# CET: IOF R$ 200,82 | líquido R$ 9.749,18 | CET 1,40% a.m. / 18,22% a.a.
+# (com tarifa de cadastro de R$ 50,00)
 
 simulador 10000 0.01 12 --extra 2000 --mes-extra 6
-# Antecipação (PRICE): R$ 2000 na 6ª parcela | 10x em vez de 12x |
-# juros economizados R$ 107.52
+# Antecipação (PRICE): R$ 2.000,00 na 6ª parcela | 10x em vez de 12x |
+# juros economizados R$ 107,52
 
 simulador 10000 0.01 12 --cet --html relatorio.html --csv cronograma.csv
 ```
@@ -92,14 +95,15 @@ ruff check .
 coverage run -m unittest discover -s tests && coverage report -m
 ```
 
-35 testes: valores conhecidos (Price R$ 888,49 para R$ 10.000 a 1% a.m.
+Testes cobrem: valores conhecidos (Price R$ 888,49 para R$ 10.000 a 1% a.m.
 em 12x), saldo zerado ao fim, soma das amortizações igual ao valor,
 parcelas SAC decrescentes, SAC mais barato em juros que Price no mesmo
 crédito, IOF de parcela única calculado à mão (R$ 62,60), IOF
 parametrizável, CET conferido contra implementação independente em
 float, antecipação encurtando o prazo sem saldo negativo, exports
-CSV/JSON/HTML, saídas da CLI e entradas inválidas. Cobertura de 96%.
-O CI roda testes, `ruff` e cobertura em Python 3.10, 3.11 e 3.12.
+CSV/JSON/HTML, saídas da CLI e entradas inválidas. O CI exige cobertura
+mínima de 90% e roda testes, `ruff` e cobertura em Python 3.10, 3.11
+e 3.12.
 
 ## Uso como biblioteca
 
