@@ -11,7 +11,7 @@ Uso:
 
 from __future__ import annotations
 
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP, Decimal
 
 CENTAVO = Decimal("0.01")
 
@@ -20,7 +20,7 @@ def _dinheiro(valor: Decimal) -> Decimal:
     return valor.quantize(CENTAVO, rounding=ROUND_HALF_UP)
 
 
-def _validar(valor, taxa_mensal, parcelas: int) -> tuple[Decimal, Decimal, int]:
+def _validar(valor: Decimal | str | int, taxa_mensal: Decimal | str, parcelas: int) -> tuple[Decimal, Decimal, int]:
     valor = Decimal(str(valor))
     taxa_mensal = Decimal(str(taxa_mensal))
     if valor <= 0:
@@ -32,7 +32,7 @@ def _validar(valor, taxa_mensal, parcelas: int) -> tuple[Decimal, Decimal, int]:
     return valor, taxa_mensal, parcelas
 
 
-def parcela_price(valor, taxa_mensal, parcelas: int) -> Decimal:
+def parcela_price(valor: Decimal | str | int, taxa_mensal: Decimal | str, parcelas: int) -> Decimal:
     """Parcela fixa do sistema Price (Tabela Price)."""
     valor, taxa, n = _validar(valor, taxa_mensal, parcelas)
     if taxa == 0:
@@ -42,7 +42,7 @@ def parcela_price(valor, taxa_mensal, parcelas: int) -> Decimal:
     return _dinheiro(pmt)
 
 
-def tabela_price(valor, taxa_mensal, parcelas: int) -> list[dict]:
+def tabela_price(valor: Decimal | str | int, taxa_mensal: Decimal | str, parcelas: int) -> list[dict]:
     """Cronograma Price: parcela fixa, juros decrescentes."""
     valor, taxa, n = _validar(valor, taxa_mensal, parcelas)
     pmt = parcela_price(valor, taxa, n)
@@ -69,7 +69,7 @@ def tabela_price(valor, taxa_mensal, parcelas: int) -> list[dict]:
     return tabela
 
 
-def tabela_sac(valor, taxa_mensal, parcelas: int) -> list[dict]:
+def tabela_sac(valor: Decimal | str | int, taxa_mensal: Decimal | str, parcelas: int) -> list[dict]:
     """Cronograma SAC: amortização fixa, parcela decrescente."""
     valor, taxa, n = _validar(valor, taxa_mensal, parcelas)
     amortizacao_fixa = _dinheiro(valor / n)
@@ -92,14 +92,14 @@ def tabela_sac(valor, taxa_mensal, parcelas: int) -> list[dict]:
 
 
 def total_juros(tabela: list[dict]) -> Decimal:
-    return _dinheiro(sum((linha["juros"] for linha in tabela), Decimal("0")))
+    return _dinheiro(sum((linha["juros"] for linha in tabela), Decimal(0)))
 
 
 def total_pago(tabela: list[dict]) -> Decimal:
-    return _dinheiro(sum((linha["valor"] for linha in tabela), Decimal("0")))
+    return _dinheiro(sum((linha["valor"] for linha in tabela), Decimal(0)))
 
 
-def taxa_efetiva_anual(taxa_mensal) -> Decimal:
+def taxa_efetiva_anual(taxa_mensal: Decimal | str) -> Decimal:
     """Taxa efetiva anual equivalente a uma taxa mensal, em %."""
     taxa = Decimal(str(taxa_mensal))
     if taxa < 0:
@@ -107,7 +107,7 @@ def taxa_efetiva_anual(taxa_mensal) -> Decimal:
     return _dinheiro(((1 + taxa) ** 12 - 1) * 100)
 
 
-def comparar(valor, taxa_mensal, parcelas: int) -> dict:
+def comparar(valor: Decimal | str | int, taxa_mensal: Decimal | str, parcelas: int) -> dict:
     """Price x SAC lado a lado para o mesmo crédito."""
     price = tabela_price(valor, taxa_mensal, parcelas)
     sac = tabela_sac(valor, taxa_mensal, parcelas)
